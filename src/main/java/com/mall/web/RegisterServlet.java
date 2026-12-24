@@ -2,6 +2,7 @@ package com.mall.web;
 
 import com.mall.dao.UserDao;
 import com.mall.entity.User;
+import com.mall.util.PasswordUtil;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -35,7 +36,7 @@ public class RegisterServlet extends HttpServlet {
             req.getRequestDispatcher("/register.jsp").forward(req, resp);
             return;
         }
-        if (userDao.addUser(new User(username.trim(), password))) {
+        if (userDao.addUser(new User(username.trim(), PasswordUtil.hash(password)))) {
             req.getSession().setAttribute("user", userDao.findByUsername(username.trim()));
             resp.sendRedirect(req.getContextPath() + "/products");
         } else {
