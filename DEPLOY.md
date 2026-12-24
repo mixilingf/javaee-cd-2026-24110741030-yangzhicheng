@@ -14,8 +14,8 @@
 ## 2. 初始化数据库
 
 ```sql
--- 库名固定为 mall_db，脚本见 sql/init.sql
-mysql -uroot -p < sql/init.sql
+-- 库名固定为 mall_db，脚本见 db/init.sql
+mysql -uroot -p < db/init.sql
 ```
 
 执行后**必须校验记录数**，否则登录成功但商品列表为空：
