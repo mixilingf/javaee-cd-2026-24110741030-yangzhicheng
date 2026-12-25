@@ -2,6 +2,7 @@ package com.mall.web;
 
 import com.mall.dao.ProductDao;
 import com.mall.entity.Product;
+import com.mall.util.ServletParams;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -17,8 +18,8 @@ public class ProductServlet extends HttpServlet {
             throws ServletException, IOException {
         String action = req.getParameter("action");
         if ("detail".equals(action)) {
-            int id = Integer.parseInt(req.getParameter("id"));
-            Product product = productDao.findById(id);
+            int id = ServletParams.parseInt(req.getParameter("id"), -1);
+            Product product = id > 0 ? productDao.findById(id) : null;
             if (product == null) {
                 resp.sendRedirect(req.getContextPath() + "/products");
                 return;

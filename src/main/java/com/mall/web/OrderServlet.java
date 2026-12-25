@@ -8,6 +8,7 @@ import com.mall.entity.CartItem;
 import com.mall.entity.Order;
 import com.mall.entity.OrderItem;
 import com.mall.entity.User;
+import com.mall.util.ServletParams;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -58,10 +59,11 @@ public class OrderServlet extends HttpServlet {
                 return;
             }
             User user = (User) session.getAttribute("user");
-            int addressId = Integer.parseInt(req.getParameter("addressId"));
+            int addressId = ServletParams.parseInt(req.getParameter("addressId"), -1);
             String payment = req.getParameter("payment");
-            Address address = addressDao.findById(addressId);
-            if (address == null || payment == null) {
+            Address address = addressId > 0 ? addressDao.findById(addressId) : null;
+            if (address == null || payment == null
+                    || !user.getUsername().equals(address.getUsername())) {
                 resp.sendRedirect(req.getContextPath() + "/order?action=checkout");
                 return;
             }

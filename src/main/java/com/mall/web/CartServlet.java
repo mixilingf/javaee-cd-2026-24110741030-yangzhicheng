@@ -3,6 +3,7 @@ package com.mall.web;
 import com.mall.dao.ProductDao;
 import com.mall.entity.Cart;
 import com.mall.entity.Product;
+import com.mall.util.ServletParams;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -31,17 +32,17 @@ public class CartServlet extends HttpServlet {
         }
         String action = req.getParameter("action");
         if ("add".equals(action)) {
-            int id = Integer.parseInt(req.getParameter("id"));
-            Product product = productDao.findById(id);
+            int id = ServletParams.parseInt(req.getParameter("id"), -1);
+            Product product = id > 0 ? productDao.findById(id) : null;
             if (product != null) {
                 cart.add(product);
             }
         } else if ("update".equals(action)) {
-            int id = Integer.parseInt(req.getParameter("id"));
-            int qty = Integer.parseInt(req.getParameter("qty"));
+            int id = ServletParams.parseInt(req.getParameter("id"), -1);
+            int qty = ServletParams.parseInt(req.getParameter("qty"), 0);
             cart.update(id, qty);
         } else if ("remove".equals(action)) {
-            int id = Integer.parseInt(req.getParameter("id"));
+            int id = ServletParams.parseInt(req.getParameter("id"), -1);
             cart.remove(id);
         } else if ("clear".equals(action)) {
             cart.clear();
